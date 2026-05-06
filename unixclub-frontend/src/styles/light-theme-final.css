@@ -1,0 +1,559 @@
+/* ============================================================
+   LIGHT THEME OVERRIDES
+   Particle network / triangle shapes FULLY REMOVED.
+   Hero background = pure ambient colour-glow blobs only.
+   Dark mode is untouched (lives in global.css / component files).
+   ============================================================ */
+
+/* ============================================================
+   BASE TOKENS
+   ============================================================ */
+
+:root[data-theme="light"] {
+  --bg-base: #ffffff;
+  --bg-layer1: #ffffff;
+  --bg-layer2: #f6f0fc;
+  --bg-layer3: #e8f4ff;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-strong: rgba(255, 255, 255, 0.98);
+  --surface-muted: rgba(242, 232, 252, 0.9);
+  --border: rgba(29, 34, 84, 0.1);
+  --border-strong: rgba(125, 35, 150, 0.22);
+  --shadow-soft: 0 18px 48px rgba(54, 39, 95, 0.08);
+  --shadow-card: 0 28px 72px rgba(54, 39, 95, 0.14);
+  --nav-bg: rgba(255, 255, 255, 0.82);
+  --nav-border: rgba(29, 34, 84, 0.1);
+  --text-primary: #181a43;
+  --text-secondary: #39406f;
+  --text-muted: #6a719c;
+
+  /* Rich ambient page gradient — colour blooms on white */
+  --page-gradient:
+    radial-gradient(ellipse 72% 58% at 5% 5%,   rgba(228, 100, 195, 0.42), transparent 55%),
+    radial-gradient(ellipse 66% 52% at 96% 8%,  rgba(56,  210, 255, 0.34), transparent 52%),
+    radial-gradient(ellipse 56% 50% at 50% 100%,rgba(148, 40,  170, 0.22), transparent 58%),
+    radial-gradient(ellipse 44% 40% at 18% 82%, rgba(100, 180, 255, 0.18), transparent 50%),
+    radial-gradient(ellipse 48% 34% at 83% 74%, rgba(228, 145, 201, 0.24), transparent 52%),
+    linear-gradient(180deg, #ffffff 0%, #fdf8ff 52%, #f4f9ff 100%);
+}
+
+/* ============================================================
+   PAGE BACKGROUND
+   ============================================================ */
+
+:root[data-theme="light"] body {
+  background: var(--page-gradient);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   KILL ALL PARTICLE / NETWORK ELEMENTS IN LIGHT MODE
+   ── particle-field, particles-layer, canvas, noise overlay ──
+   ============================================================ */
+
+:root[data-theme="light"] .particle-field,
+:root[data-theme="light"] .particles-layer,
+:root[data-theme="light"] #particles-bg {
+  display: none !important;
+}
+
+/* Body noise texture off */
+:root[data-theme="light"] body::after {
+  display: none !important;
+}
+
+/* Body overlay — soft ambient glow blobs only, no lines, no dots, no noise */
+:root[data-theme="light"] body::before {
+  background:
+    radial-gradient(ellipse 72% 58% at 6% 6%,   rgba(228, 100, 195, 0.32), transparent 56%),
+    radial-gradient(ellipse 64% 52% at 95% 8%,  rgba(56,  210, 255, 0.26), transparent 54%),
+    radial-gradient(ellipse 56% 50% at 50% 100%,rgba(148, 40,  170, 0.16), transparent 60%),
+    radial-gradient(ellipse 44% 40% at 18% 82%, rgba(100, 180, 255, 0.13), transparent 52%),
+    radial-gradient(ellipse 48% 34% at 83% 74%, rgba(228, 145, 201, 0.18), transparent 54%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   HERO SECTION — transparent base + ambient glow pseudo-elements
+   ============================================================ */
+
+:root[data-theme="light"] .hero {
+  background: transparent !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Large soft glow blobs sitting behind the hero content */
+:root[data-theme="light"] .hero::before {
+  display: block !important;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 62% at 4%  8%,  rgba(228, 100, 195, 0.38), transparent 55%),
+    radial-gradient(ellipse 60% 54% at 97% 6%,  rgba(56,  210, 255, 0.30), transparent 52%),
+    radial-gradient(ellipse 50% 46% at 50% 105%,rgba(148, 40,  170, 0.20), transparent 58%),
+    radial-gradient(ellipse 40% 36% at 16% 84%, rgba(100, 180, 255, 0.14), transparent 50%),
+    radial-gradient(ellipse 44% 30% at 84% 76%, rgba(228, 145, 201, 0.20), transparent 52%);
+  pointer-events: none;
+  z-index: 0;
+  animation: lightHeroGlow 16s ease-in-out infinite alternate;
+}
+
+/* Secondary subtle inner bloom — centre glow for the orbit area */
+:root[data-theme="light"] .hero::after {
+  display: block !important;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 44% at 68% 48%, rgba(152, 37, 152, 0.08), transparent 55%),
+    radial-gradient(ellipse 38% 34% at 30% 52%, rgba(228, 145, 201, 0.07), transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(8px);
+  animation: lightHeroGlow 20s ease-in-out infinite alternate-reverse;
+}
+
+/* Gentle breathing animation — the glows slowly pulse */
+@keyframes lightHeroGlow {
+  0%   { opacity: 0.80; transform: scale(1); }
+  40%  { opacity: 1;    transform: scale(1.025); }
+  100% { opacity: 0.88; transform: scale(1.01); }
+}
+
+:root[data-theme="light"] .hero-shell {
+  position: relative;
+  z-index: 1;
+  gap: 34px;
+  align-items: center;
+}
+
+:root[data-theme="light"] .hero-copy {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+:root[data-theme="light"] .hero-copy::before,
+:root[data-theme="light"] .hero-copy::after {
+  display: none !important;
+}
+
+:root[data-theme="light"] .hero-title {
+  font-size: clamp(2.2rem, 4.8vw, 4.4rem) !important;
+  line-height: 0.96 !important;
+  letter-spacing: -0.045em !important;
+  color: #17193f !important;
+  text-shadow: none;
+}
+
+:root[data-theme="light"] .hero-desc {
+  max-width: 520px;
+  font-size: 0.95rem !important;
+  line-height: 1.7;
+  color: #4a4f7d !important;
+}
+
+:root[data-theme="light"] .hero-stats {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+}
+
+/* ============================================================
+   HERO NOISE + AURA DIVS — replaced by CSS glow, hide these
+   ============================================================ */
+
+:root[data-theme="light"] .hero-noise {
+  display: none !important;
+}
+
+:root[data-theme="light"] .hero-aura {
+  display: none !important;
+}
+
+/* ============================================================
+   HERO ORBIT
+   ============================================================ */
+
+:root[data-theme="light"] .hero-orbit-wrap {
+  padding: 0;
+  border-radius: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  position: relative;
+}
+
+:root[data-theme="light"] .hero-orbit-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 8% 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(152, 37, 152, 0.07), rgba(77, 214, 255, 0.05) 44%, transparent 70%);
+  filter: blur(32px);
+  pointer-events: none;
+}
+
+:root[data-theme="light"] .hero-orbit {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* BASE class — this is what Home.css sets the border on */
+:root[data-theme="light"] .hero-orbit-ring {
+  border: none !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Modifier classes — belt AND braces */
+:root[data-theme="light"] .hero-orbit-ring--outer,
+:root[data-theme="light"] .hero-orbit-ring--inner {
+  border: none !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Catch-all attribute selector */
+:root[data-theme="light"] [class*="hero-orbit-ring"] {
+  border: none !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Orbit trail — hide in light mode, glow handles depth */
+:root[data-theme="light"] .hero-orbit-trail {
+  display: none !important;
+}
+
+:root[data-theme="light"] .hero-orbit-node {
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(246,241,250,0.92));
+  border-color: rgba(33, 39, 79, 0.12);
+  box-shadow: 0 20px 40px rgba(54, 39, 95, 0.1);
+}
+
+:root[data-theme="light"] .hero-orbit-node:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,1), rgba(242,246,255,0.96));
+  border-color: rgba(152, 37, 152, 0.16);
+  box-shadow: 0 24px 48px rgba(54, 39, 95, 0.14);
+}
+
+:root[data-theme="light"] .hero-orbit-core {
+  background: linear-gradient(180deg, rgba(160, 110, 197, 0.44), rgba(24, 10, 31, 0.94));
+  border-color: rgba(152, 37, 152, 0.2);
+  box-shadow:
+    0 0 40px rgba(152, 37, 152, 0.16),
+    0 0 80px rgba(77, 214, 255, 0.08),
+    var(--shadow-card);
+}
+
+:root[data-theme="light"] .hero-orbit-core-inner strong {
+  color: #f6f7ff !important;
+}
+
+:root[data-theme="light"] .hero-orbit-core-inner span {
+  color: rgba(238, 239, 255, 0.76) !important;
+}
+
+:root[data-theme="light"] .hero-orbit-glow--rose {
+  background: radial-gradient(circle, rgba(152, 37, 152, 0.16), transparent 65%);
+}
+
+:root[data-theme="light"] .hero-orbit-glow--sage {
+  background: radial-gradient(circle, rgba(77, 214, 255, 0.12), transparent 65%);
+}
+
+/* Re-enable a visible orbit ring glow in light mode */
+:root[data-theme="light"] .hero-orbit-ring {
+  background: transparent !important;
+  border-style: solid !important;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.3),
+    0 0 24px rgba(152, 37, 152, 0.18),
+    0 0 44px rgba(77, 214, 255, 0.16) !important;
+  filter: drop-shadow(0 0 20px rgba(152, 37, 152, 0.16));
+}
+
+:root[data-theme="light"] .hero-orbit-ring--outer {
+  border: 1px solid rgba(125, 35, 150, 0.18) !important;
+}
+
+:root[data-theme="light"] .hero-orbit-ring--inner {
+  border: 1px dashed rgba(77, 214, 255, 0.2) !important;
+}
+
+/* ============================================================
+   GLASS CARDS & PANELS
+   ============================================================ */
+
+:root[data-theme="light"] .glass-card,
+:root[data-theme="light"] .dashboard-panel,
+:root[data-theme="light"] .bento-card,
+:root[data-theme="light"] .smart-hero-card,
+:root[data-theme="light"] .smart-feature,
+:root[data-theme="light"] .quest-card,
+:root[data-theme="light"] .leaderboard-spotlight,
+:root[data-theme="light"] .smart-stat-box,
+:root[data-theme="light"] .quest-check,
+:root[data-theme="light"] .clubs-card,
+:root[data-theme="light"] .clubs-hero-panel,
+:root[data-theme="light"] .cd-stat-pill,
+:root[data-theme="light"] .cd-logo-card,
+:root[data-theme="light"] .cd-event-card,
+:root[data-theme="light"] .cd-sidebar-card,
+:root[data-theme="light"] .cd-cta-card,
+:root[data-theme="light"] .about-card,
+:root[data-theme="light"] .sl-hero,
+:root[data-theme="light"] .sl-card,
+:root[data-theme="light"] .up-hero-card,
+:root[data-theme="light"] .up-bento-card,
+:root[data-theme="light"] .up-content {
+  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(246,240,250,0.82));
+  border-color: rgba(29, 34, 84, 0.1);
+  box-shadow: 0 20px 52px rgba(54, 39, 95, 0.08);
+}
+
+:root[data-theme="light"] .glass-card:hover,
+:root[data-theme="light"] .clubs-card:hover,
+:root[data-theme="light"] .clubs-hero-panel:hover,
+:root[data-theme="light"] .up-bento-card:hover {
+  background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(242,246,255,0.94));
+  box-shadow: 0 28px 68px rgba(54, 39, 95, 0.12);
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+
+:root[data-theme="light"] .navbar--scrolled {
+  box-shadow: 0 14px 36px rgba(54, 39, 95, 0.08);
+}
+
+:root[data-theme="light"] .navbar__profile-btn,
+:root[data-theme="light"] .navbar__theme,
+:root[data-theme="light"] .navbar__link--active {
+  background: rgba(255,255,255,0.74);
+  border-color: rgba(29, 34, 84, 0.1);
+}
+
+:root[data-theme="light"] .navbar__link:hover {
+  background: rgba(255,255,255,0.64);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+:root[data-theme="light"] .btn-primary {
+  background: linear-gradient(135deg, #7f2599 0%, #2a315f 52%, #8fd7ea 100%);
+  color: #fffdfd;
+  box-shadow: 0 18px 34px rgba(125, 35, 150, 0.18);
+}
+
+:root[data-theme="light"] .btn-outline {
+  background: rgba(255,255,255,0.72);
+  border-color: rgba(29, 34, 84, 0.1);
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+
+:root[data-theme="light"] .gradient-text,
+:root[data-theme="light"] .cd-title-name {
+  background: linear-gradient(135deg, #181a43 0%, #7d2396 46%, #5b80ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+:root[data-theme="light"] .hero-orbit-core-inner strong,
+:root[data-theme="light"] .dashboard-title,
+:root[data-theme="light"] .smart-hero-copy h3,
+:root[data-theme="light"] .smart-feature h3,
+:root[data-theme="light"] .quest-title,
+:root[data-theme="light"] .clubs-card h2,
+:root[data-theme="light"] .clubs-hero-title,
+:root[data-theme="light"] .clubs-hero-panel-body h2,
+:root[data-theme="light"] .cd-title,
+:root[data-theme="light"] .cd-logo-card-name,
+:root[data-theme="light"] .cd-section-title,
+:root[data-theme="light"] .cd-event-name,
+:root[data-theme="light"] .cd-sidebar-card-title,
+:root[data-theme="light"] .cd-advisor-name,
+:root[data-theme="light"] .cd-cta-title,
+:root[data-theme="light"] .about-title,
+:root[data-theme="light"] .about-card h3,
+:root[data-theme="light"] .about-story-text h2,
+:root[data-theme="light"] .sl-title,
+:root[data-theme="light"] .up-name,
+:root[data-theme="light"] .up-next-event,
+:root[data-theme="light"] .up-event-name,
+:root[data-theme="light"] .up-recommend-card h3 {
+  color: var(--text-primary) !important;
+}
+
+:root[data-theme="light"] .hero-desc,
+:root[data-theme="light"] .clubs-hero-sub,
+:root[data-theme="light"] .dashboard-copy,
+:root[data-theme="light"] .smart-layer-copy,
+:root[data-theme="light"] .about-hero-desc,
+:root[data-theme="light"] .about-card p,
+:root[data-theme="light"] .about-story-text p,
+:root[data-theme="light"] .sl-sub,
+:root[data-theme="light"] .up-events-sub,
+:root[data-theme="light"] .up-event-desc,
+:root[data-theme="light"] .cd-desc,
+:root[data-theme="light"] .cd-event-desc,
+:root[data-theme="light"] .cd-benefit-text,
+:root[data-theme="light"] .cd-cta-sub {
+  color: var(--text-secondary) !important;
+  opacity: 1;
+}
+
+:root[data-theme="light"] .cd-back,
+:root[data-theme="light"] .cd-empty,
+:root[data-theme="light"] .cd-logo-card-full,
+:root[data-theme="light"] .cd-event-date,
+:root[data-theme="light"] .cd-stat-pill-label,
+:root[data-theme="light"] .cd-advisor-title,
+:root[data-theme="light"] .sl-field label,
+:root[data-theme="light"] .up-info-label,
+:root[data-theme="light"] .up-event-date,
+:root[data-theme="light"] .up-setting-sub,
+:root[data-theme="light"] .up-email,
+:root[data-theme="light"] .up-events-empty {
+  color: var(--text-secondary) !important;
+}
+
+/* ============================================================
+   KICKER / EYEBROW / SECTION LABELS
+   ============================================================ */
+
+:root[data-theme="light"] .hero-kicker,
+:root[data-theme="light"] .clubs-hero-kicker,
+:root[data-theme="light"] .eyebrow,
+:root[data-theme="light"] .section-eyebrow {
+  background: rgba(255,255,255,0.82);
+  border-color: rgba(29, 34, 84, 0.1);
+  color: var(--rose-deep);
+  box-shadow: 0 10px 24px rgba(54, 39, 95, 0.08);
+}
+
+/* ============================================================
+   CLUBS / HERO PANELS
+   ============================================================ */
+
+:root[data-theme="light"] .clubs-hero-panel,
+:root[data-theme="light"] .dashboard-panel--feed,
+:root[data-theme="light"] .smart-hero-card {
+  background:
+    linear-gradient(135deg, rgba(228,145,201,0.12), rgba(77,214,255,0.1)),
+    linear-gradient(180deg, rgba(255,255,255,0.94), rgba(246,241,250,0.86));
+}
+
+:root[data-theme="light"] .clubs-hero-copy,
+:root[data-theme="light"] .clubs-hero-copy > * {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-theme="light"] .clubs-card-media,
+:root[data-theme="light"] .clubs-hero-panel-logo,
+:root[data-theme="light"] .up-photo-upload,
+:root[data-theme="light"] .up-registration-card,
+:root[data-theme="light"] .up-recommend-card,
+:root[data-theme="light"] .up-qr-modal {
+  background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(243,247,255,0.8));
+  border-color: rgba(29, 34, 84, 0.08);
+}
+
+:root[data-theme="light"] .clubs-card-pill,
+:root[data-theme="light"] .clubs-card-meta span,
+:root[data-theme="light"] .clubs-card-link,
+:root[data-theme="light"] .smart-pill,
+:root[data-theme="light"] .smart-feature-badge,
+:root[data-theme="light"] .quest-tag,
+:root[data-theme="light"] .leaderboard-spotlight-pill,
+:root[data-theme="light"] .up-kicker,
+:root[data-theme="light"] .up-badge-chip,
+:root[data-theme="light"] .up-event-badge {
+  background: rgba(255,255,255,0.76);
+  border: 1px solid rgba(29, 34, 84, 0.08);
+  color: var(--rose-deep);
+}
+
+:root[data-theme="light"] .clubs-card-tagline,
+:root[data-theme="light"] .clubs-hero-panel-chip,
+:root[data-theme="light"] .cd-tagline,
+:root[data-theme="light"] .cd-advisor-email,
+:root[data-theme="light"] .bento-event-link,
+:root[data-theme="light"] .sl-link {
+  color: var(--rose-deep) !important;
+}
+
+/* ============================================================
+   FORM INPUTS
+   ============================================================ */
+
+:root[data-theme="light"] .sl-field input,
+:root[data-theme="light"] .up-field input,
+:root[data-theme="light"] input,
+:root[data-theme="light"] textarea,
+:root[data-theme="light"] select {
+  background: rgba(255,255,255,0.74);
+  border-color: rgba(29, 34, 84, 0.1);
+}
+
+:root[data-theme="light"] .sl-field input:focus,
+:root[data-theme="light"] .up-field input:focus,
+:root[data-theme="light"] input:focus,
+:root[data-theme="light"] textarea:focus,
+:root[data-theme="light"] select:focus {
+  background: rgba(255,255,255,0.96);
+  box-shadow: 0 0 0 4px rgba(152, 37, 152, 0.08);
+  border-color: rgba(152, 37, 152, 0.18);
+}
+
+/* ============================================================
+   ABOUT PAGE
+   ============================================================ */
+
+:root[data-theme="light"] .about-hero {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(228,145,201,0.16) 0%, transparent 42%),
+    linear-gradient(180deg, rgba(255,255,255,0.24), transparent 100%);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1080px) {
+  :root[data-theme="light"] .clubs-hero-panel {
+    padding: 26px 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root[data-theme="light"] .clubs-hero-panel,
+  :root[data-theme="light"] .sl-hero,
+  :root[data-theme="light"] .sl-card,
+  :root[data-theme="light"] .up-hero-card,
+  :root[data-theme="light"] .up-content {
+    border-radius: 24px;
+  }
+}

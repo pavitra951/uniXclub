@@ -1,0 +1,460 @@
+/* ─────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: padding var(--transition), background var(--transition),
+    border-color var(--transition), box-shadow var(--transition);
+}
+
+.navbar--scrolled {
+  padding: 12px 0;
+  background: var(--nav-bg);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-bottom: 1px solid var(--nav-border);
+  box-shadow: 0 14px 34px rgba(44, 44, 44, 0.08);
+}
+
+.navbar__inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ─────────────────────────────────────────
+   LOGO
+───────────────────────────────────────── */
+.navbar__logo {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  padding: 0;
+  line-height: 1;
+}
+
+.navbar__logo-mark {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.24), rgba(255,255,255,0.06));
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 12px 28px rgba(8, 10, 30, 0.22);
+  overflow: hidden;
+}
+
+.navbar__logo-ring {
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: conic-gradient(from 180deg, rgba(77, 214, 255, 0.66), rgba(228, 145, 201, 0.82), rgba(77, 214, 255, 0.66));
+  filter: blur(10px);
+  opacity: 0.75;
+}
+
+.navbar__logo-image {
+  position: relative;
+  z-index: 1;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #000;
+  border: 1px solid rgba(255,255,255,0.16);
+}
+
+.logo-wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  line-height: 1;
+}
+
+.logo-uni {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.logo-x {
+  color: #a78bfa;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  transition: text-shadow 0.3s ease;
+}
+
+.navbar__logo:hover .logo-x {
+  text-shadow: 0 0 18px rgba(167, 139, 250, 0.6);
+}
+
+.logo-club {
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Hint text shown during logo triple-click */
+.logo-hint {
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  font-size: 10px;
+  font-family: var(--font-body);
+  color: rgba(167, 139, 250, 0.6);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: fadeInHint 0.2s ease;
+}
+
+@keyframes fadeInHint {
+  from { opacity: 0; transform: translateY(-3px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─────────────────────────────────────────
+   NAV LINKS
+───────────────────────────────────────── */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navbar__link {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: var(--transition);
+}
+
+.navbar__link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar__link--active {
+  color: var(--text-primary);
+  background: linear-gradient(135deg, rgba(152, 37, 152, 0.26), rgba(228, 145, 201, 0.16));
+  border: 1px solid rgba(228, 145, 201, 0.18);
+  box-shadow: 0 12px 30px rgba(152, 37, 152, 0.16);
+}
+
+.navbar__cta {
+  margin-left: 10px;
+  padding: 11px 24px !important;
+  font-size: 0.82rem !important;
+}
+
+/* ─────────────────────────────────────────
+   ADMIN LINK (hidden easter egg)
+───────────────────────────────────────── */
+.navbar__link--admin {
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  color: #f59e0b !important;
+  background: rgba(245, 158, 11, 0.10) !important;
+  border: 1px solid rgba(245, 158, 11, 0.25) !important;
+  padding: 6px 14px !important;
+  animation: adminReveal 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.navbar__link--admin:hover {
+  background: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+  color: #fbbf24 !important;
+}
+
+@keyframes adminReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ─────────────────────────────────────────
+   PROFILE BUTTON
+───────────────────────────────────────── */
+.navbar__profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243, 244, 244, 0.12);
+  border-radius: 999px;
+  padding: 6px 16px 6px 6px;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-left: 10px;
+}
+
+.navbar__profile-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(71, 191, 255, 0.18);
+  box-shadow: var(--shadow-soft);
+}
+
+.navbar__profile-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 100%);
+  color: #fffaf2;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar__profile-name {
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.navbar__link--login {
+  font-weight: 700;
+}
+
+/* ─────────────────────────────────────────
+   HAMBURGER
+───────────────────────────────────────── */
+.navbar__hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.navbar__hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.navbar__hamburger.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar__hamburger.open span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.navbar__hamburger.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.navbar__theme {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.navbar__theme:hover {
+  transform: translateY(-2px) scale(1.01);
+  border-color: var(--border-strong);
+  background: var(--surface-strong);
+}
+
+.navbar__theme-glow {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--theme-accent-2), var(--theme-accent-3));
+  box-shadow: 0 0 18px rgba(77, 214, 255, 0.5);
+}
+
+:root[data-theme="light"] .navbar__logo,
+:root[data-theme="light"] .navbar__link,
+:root[data-theme="light"] .navbar__profile-name {
+  color: var(--text-primary);
+}
+
+:root[data-theme="light"] .navbar__logo-mark {
+  background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(243,246,255,0.86));
+  border-color: rgba(34, 39, 91, 0.12);
+  box-shadow: 0 14px 32px rgba(46, 35, 92, 0.12);
+}
+
+:root[data-theme="light"] .navbar__logo-image {
+  border-color: rgba(34, 39, 91, 0.12);
+}
+
+:root[data-theme="light"] .navbar__link:hover {
+  background: rgba(21, 23, 61, 0.06);
+}
+
+:root[data-theme="light"] .navbar__link--active {
+  color: var(--rose-deep);
+  background: linear-gradient(135deg, rgba(228, 145, 201, 0.28), rgba(77, 214, 255, 0.18));
+  border: 1px solid rgba(152, 37, 152, 0.16);
+  box-shadow: 0 14px 34px rgba(21, 23, 61, 0.1);
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .navbar__inner {
+    padding: 0 20px;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  .navbar__links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 16px;
+    right: 16px;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 16px;
+    gap: 8px;
+    border: 1px solid rgba(44, 44, 44, 0.1);
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .navbar__links--open {
+    display: flex;
+  }
+
+  .navbar__cta,
+  .navbar__profile-btn {
+    width: 100%;
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .navbar__link--admin {
+    width: 100%;
+    justify-content: center;
+  }
+}
+/* Light mode polish and larger navigation type */
+.navbar__link {
+  font-size: 0.98rem;
+}
+.navbar__cta {
+  font-size: 0.9rem !important;
+}
+:root[data-theme="light"] .navbar--scrolled {
+  box-shadow: 0 16px 40px rgba(46, 35, 92, 0.1);
+}
+:root[data-theme="light"] .navbar__profile-btn,
+:root[data-theme="light"] .navbar__theme {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(34, 39, 91, 0.12);
+}
+:root[data-theme="light"] .navbar__profile-btn:hover,
+:root[data-theme="light"] .navbar__theme:hover {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 16px 34px rgba(46, 35, 92, 0.1);
+}
+
+/* Navbar logo layout refresh */
+.navbar__logo {
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar__logo-mark {
+  width: 72px;
+  height: 72px;
+}
+
+.navbar__logo-image {
+  width: 62px;
+  height: 62px;
+}
+
+.logo-wordmark {
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-uni,
+.logo-x,
+.logo-club {
+  font-size: 1.18rem;
+}
+
+.logo-hint {
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 768px) {
+  .navbar__logo-mark {
+    width: 64px;
+    height: 64px;
+  }
+
+  .navbar__logo-image {
+    width: 54px;
+    height: 54px;
+  }
+
+  .logo-uni,
+  .logo-x,
+  .logo-club {
+    font-size: 1.02rem;
+  }
+}

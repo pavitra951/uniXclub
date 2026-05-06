@@ -1,0 +1,100 @@
+const mongoose = require("mongoose");
+
+const eventParticipantSchema = new mongoose.Schema({
+  student: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Student",
+    required: true,
+  },
+  studentId: { type: String, required: true },
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  branch: String,
+  year: String,
+  status: {
+    type: String,
+    enum: ["pending", "approved", "rejected"],
+    default: "pending",
+  },
+  submittedAt: { type: Date, default: Date.now },
+  reviewedAt: Date,
+  reviewedBy: String,
+  notes: String,
+  attendanceMarkedAt: Date,
+  certificateIssuedAt: Date,
+  attendance: {
+    eventDate: { type: String, default: "" },
+    attended: { type: Boolean, default: null },
+    submittedAt: Date,
+    note: { type: String, default: "" },
+  },
+  feedback: {
+    rating: { type: Number, min: 1, max: 5 },
+    message: { type: String, default: "" },
+    submittedAt: Date,
+  },
+  certificateApprovedAt: Date,
+  certificateApprovedBy: String,
+  payment: {
+    required: { type: Boolean, default: false },
+    amount: { type: Number, default: 0 },
+    method: { type: String, default: "" },
+    transactionId: { type: String, default: "" },
+    screenshot: { type: String, default: "" },
+    note: { type: String, default: "" },
+    status: {
+      type: String,
+      enum: ["not_required", "pending", "verified", "rejected"],
+      default: "not_required",
+    },
+    submittedAt: Date,
+    reviewedAt: Date,
+    reviewedBy: String,
+  },
+}, { _id: true });
+
+const eventSchema = new mongoose.Schema({
+  name:        { type: String, required: true },
+  date:        { type: String, required: true },
+  description: { type: String },
+  badge:       { type: String },
+  venue:       { type: String, default: "" },
+  capacity:    { type: Number, default: 50 },
+  registrationOpen: { type: Boolean, default: true },
+  isPaid: { type: Boolean, default: false },
+  paymentAmount: { type: Number, default: 0 },
+  paymentInstructions: { type: String, default: "" },
+  qrToken: { type: String, default: "" },
+  reminderSentAt: Date,
+  registrations: [eventParticipantSchema],
+  registeredCount: { type: Number, default: 0 },
+  approvedCount: { type: Number, default: 0 },
+  rejectedCount: { type: Number, default: 0 },
+});
+
+const clubSchema = new mongoose.Schema({
+  id:          { type: String, required: true, unique: true },
+  code:        { type: String, required: true },
+  name:        { type: String, required: true },
+  fullName:    { type: String, required: true },
+  tagline:     String,
+  description: String,
+  longDescription: String,
+  icon:        String,
+  color:       String,
+  accent:      String,
+  members:     { type: Number, default: 0 },
+  events:      { type: Number, default: 0 },
+  years:       { type: Number, default: 0 },
+  advisor: {
+    name: String,
+    title: String,
+    email: String,
+  },
+  benefits:       [String],
+  pastEvents:     [eventSchema],
+  upcomingEvents: [eventSchema],
+  isActive:    { type: Boolean, default: true },
+}, { timestamps: true });
+
+module.exports = mongoose.model("Club", clubSchema);
